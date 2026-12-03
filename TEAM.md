@@ -6,10 +6,10 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng): Cao
+- Lớp: `L3B`
+- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được): https://github.com/ththanh8888/K5-L3B-Track3-DAY19-PhungVanThanhCao-2A202603741-SyntheticDatasetLab
+- Task nhóm chọn: Toán số học nhiều bước (3–5 phép tính `+ - *`, có ngoặc), đáp án là số nguyên; verifier so đáp án bằng code
 
 ## Thành viên
 
@@ -23,9 +23,8 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
-|   2 |           |      |     |
-|   3 |           |      |     |
+|   1 | Phùng Văn Thanh Cao | 2A202603741 | Cả 3 vai (làm một mình): Environment (`env.py`), Verifier (`verifier.py`, `redteam.py`), Dataset và README (`generate.py`, `filter.py`, `data/`, `README.md`) |
+
 
 ## Cá nhân
 
