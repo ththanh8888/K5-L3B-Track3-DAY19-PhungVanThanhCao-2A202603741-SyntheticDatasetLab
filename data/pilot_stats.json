@@ -1,0 +1,54 @@
+{
+  "raw_file": "data/pilot_raw.jsonl",
+  "raw_sha256": "9e965c64384002aaa1e54f2bd07360cd7a7f6190ed206cdd4034309d7ac9cae3",
+  "model": [
+    "qwen2.5:1.5b"
+  ],
+  "temperature": [
+    0.8
+  ],
+  "n_runs": 30,
+  "n_tasks": 10,
+  "runs_per_task": {
+    "3": 10
+  },
+  "n_pass": 12,
+  "n_kept": 12,
+  "n_rejected": 18,
+  "pass_rate": 0.4,
+  "reject_reasons": {
+    "wrong_answer": 12,
+    "bad_answer_format": 2,
+    "multiple_answer_lines": 2,
+    "answer_not_last_line": 1,
+    "no_answer_line": 1
+  },
+  "tasks_all_pass": 1,
+  "tasks_all_fail": 3,
+  "tasks_mixed_pass_fail": 6,
+  "tasks_with_any_pass": 7,
+  "mixed_fraction_observed": 0.6,
+  "mixed_fraction_expected_1-p^k-(1-p)^k": 0.72,
+  "dpo_pairs_possible": 12,
+  "rejected_but_number_correct": {
+    "multiple_answer_lines": 2,
+    "bad_answer_format": 1
+  },
+  "pass_rate_by_n_ops": {
+    "3": {
+      "pass": 6,
+      "runs": 15,
+      "rate": 0.4
+    },
+    "4": {
+      "pass": 6,
+      "runs": 9,
+      "rate": 0.667
+    },
+    "5": {
+      "pass": 0,
+      "runs": 6,
+      "rate": 0.0
+    }
+  }
+}

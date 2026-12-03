@@ -1,0 +1,55 @@
+{
+  "raw_file": "data/raw.jsonl",
+  "raw_sha256": "b0a2752168bf254c1dfd6cc646b6e7b0c88a1175a4f950d477591aac57b1e82a",
+  "model": [
+    "qwen2.5:1.5b"
+  ],
+  "temperature": [
+    0.8
+  ],
+  "n_runs": 160,
+  "n_tasks": 40,
+  "runs_per_task": {
+    "4": 40
+  },
+  "n_pass": 47,
+  "n_kept": 47,
+  "n_rejected": 113,
+  "pass_rate": 0.2938,
+  "reject_reasons": {
+    "wrong_answer": 51,
+    "no_answer_line": 38,
+    "bad_answer_format": 16,
+    "answer_not_last_line": 5,
+    "multiple_answer_lines": 3
+  },
+  "tasks_all_pass": 0,
+  "tasks_all_fail": 14,
+  "tasks_mixed_pass_fail": 26,
+  "tasks_with_any_pass": 26,
+  "mixed_fraction_observed": 0.65,
+  "mixed_fraction_expected_1-p^k-(1-p)^k": 0.7438,
+  "dpo_pairs_possible": 91,
+  "rejected_but_number_correct": {
+    "bad_answer_format": 4,
+    "answer_not_last_line": 4,
+    "multiple_answer_lines": 3
+  },
+  "pass_rate_by_n_ops": {
+    "3": {
+      "pass": 23,
+      "runs": 56,
+      "rate": 0.411
+    },
+    "4": {
+      "pass": 15,
+      "runs": 40,
+      "rate": 0.375
+    },
+    "5": {
+      "pass": 9,
+      "runs": 64,
+      "rate": 0.141
+    }
+  }
+}

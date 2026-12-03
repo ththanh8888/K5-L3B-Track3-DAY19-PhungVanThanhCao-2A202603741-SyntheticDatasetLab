@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:1.5b",
+  "tasks": 10,
+  "k": 3,
+  "seed_start": 0,
+  "temperature": 0.8,
+  "max_tokens": 512,
+  "min_ops": 3,
+  "max_ops": 5,
+  "max_num": 99,
+  "out": "data/pilot_raw.jsonl",
+  "resume": false,
+  "started_at": "2026-12-03T10:23:18+00:00",
+  "ollama_python": "unknown"
+}
