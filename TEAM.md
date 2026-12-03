@@ -30,16 +30,28 @@ Vai do nhóm tự chia theo hai phần của lab:
 
 Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
 
-## HoVaTen-MSSV
+## PhungVanThanhCao-2A202603741
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+Làm một mình nên phụ trách cả hai phần:
+- Phần 1 (environment, verifier): `env.py`, `verifier.py`, `redteam.py`
+- Phần 2 (sinh, chấm, lọc): `generate.py`, `filter.py`, `data/`, `README.md`
 
 ### Đóng góp cụ thể
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
-
+- **Task:** tính biểu thức 3–5 phép tính `+ - *` (số 2–99, có thể có ngoặc), trả lời dòng cuối `ANSWER: <số nguyên>`. `reset(seed)` cho kết quả deterministic, đáp án do `reference_solve` tính bằng `ast` (khớp 1000/1000 seed).
+- **Verifier kiểm:** output không rỗng, không quá 3000 ký tự, có đúng một `ANSWER:`, dòng đó nằm cuối, là một số nguyên, và bằng đáp án. Mỗi FAIL có `reason_code` và lý do.
+- **Ca đã thử lừa:** 20 ca trong `redteam.py`. Verifier ngây thơ (`str(answer) in output`) bị lừa 13/20, ví dụ `ANSWER: 228 / 229 / 230` (shotgun) hay `ANSWER: 2290` (chứa `229`). Cách vá: chỉ cho một `ANSWER:`, chỉ đọc dòng cuối, so bằng `int`. Verifier thật chấm sai 0/19. Còn một ca chưa vá: `lucky_guess` (bước giải sai nhưng đáp án cuối trúng) vẫn PASS.
+- **Dataset:** chạy thử 10×3 được p = 0.40, nên giữ nguyên cấu hình. Chạy chính 40 task × 4 lượt = **160 lượt sinh, 47 giữ, 113 loại**. Lý do loại: `wrong_answer` 51, `no_answer_line` 38, `bad_answer_format` 16, `answer_not_last_line` 5, `multiple_answer_lines` 3. Trong 113 lượt bị loại có 11 lượt có số đúng nhưng sai định dạng, đã ghi trong README.
+**Có dùng AI** (Claude Code) để hỗ trợ giải thích và hỗ trợ trong quá trình làm. 
 ### Bằng chứng
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+- Commit: `36f60cf` (setup + environment), `00164a1` (verifier + red team), `733dad4` (sinh + lọc dữ liệu).
+- File: [`data/raw.jsonl`](data/raw.jsonl) (160 lượt), [`data/stats.json`](data/stats.json), [`data/redteam_results.json`](data/redteam_results.json).
+- Tính lại (không cần gọi model):
+  ```bash
+  python redteam.py                      # naive sai 13/20, verifier sai 0/19
+  python filter.py --raw data/raw.jsonl  # 160 sinh, 47 giữ, 113 loại
+  ```
+
